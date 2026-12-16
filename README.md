@@ -72,11 +72,12 @@ python -m http.server 5173 --bind 127.0.0.1 --directory web
 
 ## Regenerar el calendario
 
-La dependencia Python solo es necesaria para leer el PDF oficial:
+La dependencia Python solo es necesaria para leer el PDF oficial. Se gestiona con
+[uv](https://docs.astral.sh/uv/) a partir de `pyproject.toml` y `uv.lock`:
 
 ```powershell
-python -m pip install -r requirements.txt
-python scripts\import_official_calendar.py sources\calendario_brevets_2027_oficial.pdf data\brevets_2027.json
+uv sync
+uv run python scripts\import_official_calendar.py sources\calendario_brevets_2027_oficial.pdf data\brevets_2027.json
 ```
 
 Ejecuta el comando desde la raíz. El importador:

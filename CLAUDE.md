@@ -16,13 +16,15 @@ petición explícita.
 - `data/brevets_2027.json`: única fuente de verdad versionada para los eventos.
 - `web/data/brevets_2027.json`: copia generada; está ignorada y nunca debe editarse
   ni confirmarse.
+- `pyproject.toml` / `uv.lock`: dependencias Python del importador (gestionadas con `uv`).
 - `scripts/import_official_calendar.py`: importador del PDF oficial al JSON canónico.
 - `sources/calendario_brevets_2027_oficial.pdf`: fuente primaria preservada.
 - `docs/calendario_brevets.md`: documentación funcional, de datos y procedencia.
 - `.github/workflows/deploy-pages.yml`: despliegue automático de `main`.
 
 La web no tiene proceso de compilación ni dependencias JavaScript. `pdfplumber`,
-declarado en `requirements.txt`, solo se usa para regenerar los datos.
+declarado en `pyproject.toml` (bloqueado en `uv.lock` y gestionado con `uv`),
+solo se usa para regenerar los datos.
 
 ## Reglas para datos y contenido
 
@@ -41,7 +43,7 @@ declarado en `requirements.txt`, solo se usa para regenerar los datos.
 Desde la raíz, instala la dependencia del importador cuando sea necesaria:
 
 ```powershell
-python -m pip install -r requirements.txt
+uv sync
 ```
 
 Para servir la web:
@@ -56,7 +58,7 @@ El script sincroniza automáticamente el JSON canónico y sirve únicamente en
 Para regenerar el calendario:
 
 ```powershell
-python scripts\import_official_calendar.py sources\calendario_brevets_2027_oficial.pdf data\brevets_2027.json
+uv run python scripts\import_official_calendar.py sources\calendario_brevets_2027_oficial.pdf data\brevets_2027.json
 ```
 
 ## Validación mínima
