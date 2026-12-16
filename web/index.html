@@ -10,14 +10,14 @@
     <title>Brevets España 2027</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2312372a'/%3E%3Cpath d='M17 38h30M22 26l10 12 10-12' fill='none' stroke='%23efc76a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./app.js" type="module"></script>
+    <script src="./js/main.js" type="module"></script>
   </head>
   <body>
     <div class="app-shell">
       <header class="app-header">
         <a class="brand" href="#" aria-label="Brevets España 2027" data-go-view="home">
           <span class="brand-mark">BRM</span>
-          <span><strong>Brevets España</strong><small>Calendario 2027</small></span>
+          <span><strong>Brevets España</strong><small>Calendario <span data-season>2027</span></small></span>
         </a>
         <div class="stats" aria-label="Resumen del calendario">
           <div><strong id="event-total">159</strong><span>Brevets</span></div>
@@ -49,11 +49,11 @@
         <section class="view-panel home-panel active" id="home-view" aria-label="Portada">
           <div class="home-scroll">
             <div class="home-hero">
-              <div><p class="eyebrow">España · Temporada 2027</p><h1>Calendario BRM</h1></div>
+              <div><p class="eyebrow">España · Temporada <span data-season>2027</span></p><h1>Calendario BRM</h1></div>
             </div>
             <section class="home-directories" aria-label="Formas de explorar el calendario">
-              <article class="directory-card date-directory"><header><div><p class="eyebrow">Orden cronológico</p><h2>Brevets por fecha</h2></div><span class="directory-count">159 pruebas</span></header><p class="directory-intro">Recorre la temporada desde enero y compara de un vistazo fecha, distancia y punto de salida.</p><div class="directory-list" id="home-date-list"></div><button class="directory-action" type="button" data-go-view="table">Ver listado completo por fecha <span>→</span></button></article>
-              <article class="directory-card club-directory"><header><div><p class="eyebrow">Orden alfabético</p><h2>Brevets por club</h2></div><span class="directory-count">28 clubes</span></header><p class="directory-intro">Encuentra cada organizador, su próxima cita y cuántos brevets tiene previstos.</p><div class="directory-list" id="home-club-list"></div><button class="directory-action" type="button" data-go-view="clubs">Ver directorio completo de clubes <span>→</span></button></article>
+              <article class="directory-card date-directory"><header><div><p class="eyebrow" id="home-date-eyebrow">Orden cronológico</p><h2>Brevets por fecha</h2></div><span class="directory-count" id="home-event-count">159 pruebas</span></header><p class="directory-intro">Recorre la temporada en orden y compara de un vistazo fecha, distancia y punto de salida.</p><div class="directory-list" id="home-date-list"></div><button class="directory-action" type="button" data-go-view="table">Ver listado completo por fecha <span>→</span></button></article>
+              <article class="directory-card club-directory"><header><div><p class="eyebrow">Orden alfabético</p><h2>Brevets por club</h2></div><span class="directory-count" id="home-club-count">28 clubes</span></header><p class="directory-intro">Encuentra cada organizador, su próxima cita y cuántos brevets tiene previstos.</p><div class="directory-list" id="home-club-list"></div><button class="directory-action" type="button" data-go-view="clubs">Ver directorio completo de clubes <span>→</span></button></article>
             </section>
           </div>
         </section>
@@ -72,7 +72,7 @@
         </section>
       </main>
 
-      <footer class="global-footer"><span>Proyecto informativo independiente · Calendario 2027</span><nav aria-label="Información legal"><a href="./reglamento.html">Reglamento BRM en español</a><a href="./privacidad.html">Política de privacidad</a></nav></footer>
+      <footer class="global-footer"><span>Proyecto informativo independiente · Calendario <span data-season>2027</span></span><nav aria-label="Información legal"><a href="./reglamento.html">Reglamento BRM en español</a><a href="./privacidad.html">Política de privacidad</a></nav></footer>
     </div>
   </body>
 </html>

@@ -5,18 +5,18 @@ param(
 $ErrorActionPreference = "Stop"
 $webRoot = $PSScriptRoot
 $projectRoot = Split-Path -Parent $webRoot
-$canonicalData = Join-Path $projectRoot "data\brevets_2027.json"
+$canonicalDataDirectory = Join-Path $projectRoot "data"
 $publishedDataDirectory = Join-Path $webRoot "data"
-$publishedData = Join-Path $publishedDataDirectory "brevets_2027.json"
 
-if (-not (Test-Path -LiteralPath $canonicalData -PathType Leaf)) {
-    throw "No se encuentra el dataset canónico: $canonicalData"
+$canonicalData = @(Get-ChildItem -LiteralPath $canonicalDataDirectory -Filter "brevets_*.json" -File)
+if ($canonicalData.Count -eq 0) {
+    throw "No se encuentra ningun dataset canonico en $canonicalDataDirectory"
 }
 
 New-Item -ItemType Directory -Path $publishedDataDirectory -Force | Out-Null
-Copy-Item -LiteralPath $canonicalData -Destination $publishedData -Force
+$canonicalData | Copy-Item -Destination $publishedDataDirectory -Force
 
-Write-Host "Brevets España 2027"
+Write-Host "Brevets Espana"
 Write-Host "Abre http://127.0.0.1:$Port en tu navegador."
 Write-Host "Pulsa Ctrl+C para detener el servidor."
 

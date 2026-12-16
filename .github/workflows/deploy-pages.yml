@@ -16,7 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: checks
     timeout-minutes: 10
     environment:
       name: github-pages
@@ -36,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p web/data
-          cp data/brevets_2027.json web/data/brevets_2027.json
+          cp data/brevets_*.json web/data/
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

@@ -100,7 +100,13 @@ enlaces ni datos de homologación.
 El importador `scripts/import_official_calendar.py` lee las tablas y anotaciones del
 PDF, normaliza provincias, comunidades, correos y URL, conserva enriquecimientos
 existentes y ordena las pruebas cronológicamente. Falla si no obtiene exactamente
-159 eventos o si genera identificadores duplicados.
+159 eventos o si genera identificadores duplicados. La temporada, la cifra esperada y
+las reglas de normalización viven en `scripts/calendar_rules.py`.
+
+`scripts/validate_data.py` revisa el JSON canónico sin necesidad del PDF: campos y
+tipos, fechas dentro de la temporada, identificadores únicos, orden, coherencia
+provincia-comunidad, correos y URL HTTP(S) sin credenciales. Se ejecuta en CI en cada
+pull request y antes de cada despliegue.
 
 La aplicación consume `web/data/brevets_2027.json`, pero ese archivo es generado y
 no se versiona:
@@ -146,5 +152,6 @@ de recogida de datos. Solo guarda localmente la última vista seleccionada.
 - Los enlaces externos dependen de terceros y pueden cambiar o dejar de funcionar.
 - La presencia de una prueba no sustituye el reglamento, la inscripción ni las
   instrucciones particulares del club.
-- La web está dedicada a la temporada 2027; una temporada futura requerirá revisar
-  el importador, los textos y las validaciones de cantidad y fechas.
+- La web está dedicada a la temporada 2027. La temporada se configura en
+  `scripts/calendar_rules.py` y `web/js/config.js`; una temporada futura requerirá
+  además revisar el importador frente al nuevo PDF y los textos de las páginas legales.
